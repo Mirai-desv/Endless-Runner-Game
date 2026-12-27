@@ -14,9 +14,12 @@ namespace EndlessRunner.Run.World
         [Tooltip("Ví dụ: safe, gap, platform, rest")]
         public string[] tags;
 
+        /*
         [Header("Tốc độ hợp lệ (0 = không giới hạn)")]
         public float minSpeed = 0f;
         public float maxSpeed = 0f;
+        */
+        // Bỏ đoạn trên đi để tránh trùng lặp dữ liệu mà không có tác dụng gì
 
         [Min(0f), Tooltip("Trọng số khi bốc ngẫu nhiên")]
         public float weight = 1f;

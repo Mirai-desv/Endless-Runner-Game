@@ -10,6 +10,8 @@ public class ScoreTracker : MonoBehaviour
     private float startX;
     private float maxDistance;
 
+    public void ShiftOrigin(float dx) => startX -= dx;
+
     public int Score =>
         Mathf.FloorToInt(maxDistance);
 

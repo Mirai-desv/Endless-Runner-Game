@@ -1,14 +1,11 @@
-
 using UnityEngine;
+using EndlessRunner.Run.World;
 
 public class DifficultySpeed : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerController player;
-
-    [Header("Speed Settings")]
-    [SerializeField] private float startSpeed = 10f;
-    [SerializeField] private float maxSpeed = 20f;
+    [SerializeField] private ChunkRules rules;
 
     [Header("Difficulty")]
     [SerializeField] private float distancePerIncrease = 10f;
@@ -25,14 +22,14 @@ public class DifficultySpeed : MonoBehaviour
         if (player == null)
             player = FindAnyObjectByType<PlayerController>();
 
-        if (player == null)
+        if (player == null || rules == null)
         {
             enabled = false;
             return;
         }
 
         startX = player.transform.position.x;
-        currentSpeed = startSpeed;
+        currentSpeed = rules.minRunSpeed;
         player.RunSpeed = currentSpeed;
     }
 
@@ -48,19 +45,12 @@ public class DifficultySpeed : MonoBehaviour
             GameFlow.Instance.State != GameFlowState.Playing)
             return;
 
-        float distance = Mathf.Max(
-            0f,
-            player.transform.position.x - startX
-        );
+        float distance = Mathf.Max(0f, player.transform.position.x - startX);
 
-        float targetSpeed = startSpeed +
+        float targetSpeed = rules.minRunSpeed +
             (distance / distancePerIncrease) * speedIncrease;
 
-        targetSpeed = Mathf.Clamp(
-            targetSpeed,
-            startSpeed,
-            maxSpeed
-        );
+        targetSpeed = Mathf.Clamp(targetSpeed, rules.minRunSpeed, rules.maxRunSpeed);
 
         currentSpeed = Mathf.MoveTowards(
             currentSpeed,
@@ -70,4 +60,7 @@ public class DifficultySpeed : MonoBehaviour
 
         player.RunSpeed = currentSpeed;
     }
+
+    // Chỉ cần nếu bạn dùng FloatingOrigin
+    public void ShiftOrigin(float dx) => startX -= dx;
 }

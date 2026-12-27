@@ -15,5 +15,9 @@ MonoBehaviour:
   groundY: 0
   lengthUnit: 4
   tolerance: 0.01
-  maxGapWidth: 4
-  maxPlatformHeight: 2
+  jumpVelocity: 16
+  gravityScale: 3
+  minRunSpeed: 5
+  maxRunSpeed: 30
+  reactionTime: 0.3
+  safetyMargin: 0.85

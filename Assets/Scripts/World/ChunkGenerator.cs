@@ -35,6 +35,7 @@ namespace EndlessRunner.Run.World
 
         public event Action<ChunkView, ChunkData> ChunkSpawned;
         public event Action<ChunkView> ChunkRecycled;
+        public void ShiftOrigin(float dx) => lastExit.x -= dx;
 
         // Độ khó tối đa được phép bốc. Ngày 5 DifficultyManager sẽ gán giá trị này theo quãng đường
         public int MaxDifficulty

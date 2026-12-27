@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using EndlessRunner.Run.World;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour
@@ -11,7 +12,7 @@ public class PlayerController : MonoBehaviour
         get => runSpeed;
         set => runSpeed = Mathf.Max(0f, value);
     }
-    public float jumpForce = 16f;
+    [SerializeField] private ChunkRules rules;
 
     [Header("Ground Check")]
     public Transform groundCheck;
@@ -148,7 +149,7 @@ public class PlayerController : MonoBehaviour
                         dropThrough.CancelDrop();
                 }
 
-                rb.linearVelocity = new Vector2(runSpeed, jumpForce);
+                rb.linearVelocity = new Vector2(runSpeed, rules.jumpVelocity);
                 jumpBufferRemaining = 0f;
                 coyoteRemaining = 0f;
                 isGrounded = false;

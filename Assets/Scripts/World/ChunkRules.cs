@@ -26,9 +26,9 @@ namespace EndlessRunner.Run.World
         public float gravityScale = 3f;
 
         [Header("Tốc độ chạy (unit/giây)")]
-        public float minRunSpeed = 6f;
+        public float minRunSpeed = 5f;
         [Tooltip("Tốc độ khi bật boost")]
-        public float maxRunSpeed = 10f;
+        public float maxRunSpeed = 30f;
 
         [Header("Người chơi")]
         [Tooltip("Thời gian người chơi cần để nhìn thấy và phản ứng với chướng ngại tiếp theo")]
