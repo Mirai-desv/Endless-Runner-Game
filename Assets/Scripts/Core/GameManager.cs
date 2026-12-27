@@ -128,6 +128,7 @@ public class GameManager : MonoBehaviour
 
     public void Restart()
     {
+        if(SceneManager.GetActiveScene().name == "Game") HomeScreen.SkipNextTime();
         ResetGameOver();
 
         SceneManager.LoadScene(
@@ -139,7 +140,7 @@ public class GameManager : MonoBehaviour
     {
         ResetGameOver();
 
-        SceneManager.LoadScene("Home");
+        SceneManager.LoadScene("Game");
     }
 
 

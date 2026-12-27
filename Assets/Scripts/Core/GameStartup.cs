@@ -31,7 +31,7 @@ public class GameStartup : MonoBehaviour
         PlayerPrefs.Save();
 
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Home");
+        SceneManager.LoadScene("Game");
     }
 
     // Chỉ dùng khi TEST Tutorial từ đầu
